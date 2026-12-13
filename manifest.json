@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "تبديل الاستماره",
+  "version": "3.8.0",
+  "description": "تبديل قراءات مستندَي قياس نقل الملكية مع مزامنة حقلي المنفذ ودعم قائمة نوع المنتوج",
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "تبديل الاستماره (Alt+T)" },
+  "content_scripts": [
+    {
+      "matches": ["http://10.200.10.13/*", "http://10.200.10.13:1234/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["http://10.200.10.13/*", "http://10.200.10.13:1234/*"],
+      "js": ["frame-hook.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "MAIN"
+    }
+  ]
+}
